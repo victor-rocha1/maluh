@@ -28,7 +28,7 @@
      */
     function createPetal(vars) {
         const petal = document.createElement("span");
-        petal.className = "petal";
+        petal.className = "petala";
         petal.style.setProperty("--bx", `${random(48, 58).toFixed(1)}%`);
         petal.style.setProperty("--by", `${random(32, 38).toFixed(1)}%`);
         Object.entries(vars).forEach(([key, value]) => petal.style.setProperty(key, value));
@@ -38,14 +38,14 @@
     /* ---------- Animações ao rolar ---------- */
 
     /**
-     * Elementos .reveal surgem ao entrar na tela. Irmãos recebem atraso escalonado.
+     * Elementos .revelar surgem ao entrar na tela. Irmãos recebem atraso escalonado.
      */
     function initializeScrollAnimations() {
-        const elements = document.querySelectorAll(".reveal");
+        const elements = document.querySelectorAll(".revelar");
         if (!elements.length) return;
 
         if (reducedMotion.matches || !("IntersectionObserver" in window)) {
-            elements.forEach((el) => el.classList.add("is-visible"));
+            elements.forEach((el) => el.classList.add("esta-visivel"));
             return;
         }
 
@@ -60,7 +60,7 @@
             (entries, obs) => {
                 entries.forEach((entry) => {
                     if (!entry.isIntersecting) return;
-                    entry.target.classList.add("is-visible");
+                    entry.target.classList.add("esta-visivel");
                     obs.unobserve(entry.target);
                 });
             },
@@ -82,7 +82,7 @@
             const words = text.split(/\s+/);
 
             const readable = document.createElement("span");
-            readable.className = "visually-hidden";
+            readable.className = "oculto-visualmente";
             readable.textContent = text;
 
             const visual = document.createElement("span");
@@ -90,7 +90,7 @@
 
             words.forEach((word, i) => {
                 const span = document.createElement("span");
-                span.className = "word";
+                span.className = "palavra";
                 span.style.setProperty("--i", i);
                 span.textContent = word;
                 visual.append(span, i < words.length - 1 ? " " : "");
@@ -134,7 +134,7 @@
 
         const observer = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
-                entry.target.classList.toggle("is-paused", !entry.isIntersecting);
+                entry.target.classList.toggle("esta-pausado", !entry.isIntersecting);
             });
         });
 
@@ -175,12 +175,12 @@
      * de pétalas. Sem JS, o conteúdo já aparece direto (o botão fica oculto).
      */
     function initializeSecretReveal() {
-        const button = document.querySelector(".secret__button");
+        const button = document.querySelector(".segredo__botao");
         const content = document.getElementById("segredo-conteudo");
         if (!button || !content) return;
 
-        const action = button.closest(".secret__action");
-        const burstLayer = action && action.querySelector(".burst-layer");
+        const action = button.closest(".segredo__acao");
+        const burstLayer = action && action.querySelector(".camada-explosao");
 
         content.hidden = true;
 
@@ -188,19 +188,19 @@
             "click",
             () => {
                 button.setAttribute("aria-expanded", "true");
-                button.classList.add("is-used");
+                button.classList.add("foi-usado");
                 burstPetals(burstLayer);
 
                 const delay = reducedMotion.matches ? 0 : 650;
 
                 window.setTimeout(() => {
                     content.hidden = false;
-                    if (action) action.classList.add("is-collapsed");
+                    if (action) action.classList.add("esta-recolhido");
                     button.hidden = true;
 
                     // Força o navegador a aplicar o estado inicial antes de animar.
                     void content.offsetHeight;
-                    content.classList.add("is-open");
+                    content.classList.add("esta-aberto");
                     content.focus({ preventScroll: true });
                     content.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "start" });
                 }, delay);
@@ -226,10 +226,10 @@
 
     /** Esconde o indicador "Deslize para descobrir" assim que a pessoa rola. */
     function initializeScrollIndicator() {
-        const hint = document.querySelector(".scroll-hint");
+        const hint = document.querySelector(".dica-rolagem");
         if (!hint) return;
 
-        const toggleHint = () => hint.classList.toggle("is-hidden", window.scrollY > 60);
+        const toggleHint = () => hint.classList.toggle("esta-oculto", window.scrollY > 60);
         window.addEventListener("scroll", toggleHint, { passive: true });
         toggleHint();
     }

@@ -130,7 +130,7 @@ p {
     text-wrap: pretty;
 }
 
-.chapter__number {
+.capitulo__numero {
     font-family: var(--font-interface);
     font-size: var(--text-small);
     letter-spacing: 0.28em;
@@ -140,27 +140,27 @@ p {
     margin-bottom: var(--space-xs);
 }
 
-.chapter__title {
+.capitulo__titulo {
     font-size: var(--text-h2);
     text-align: center;
     font-style: italic;
     margin-bottom: var(--space-l);
 }
 
-.prose {
+.texto {
     max-width: var(--measure);
     margin-inline: auto;
 }
 
-.prose p + p {
+.texto p + p {
     margin-top: 1.1em;
 }
 
-.prose--center {
+.texto--centro {
     text-align: center;
 }
 
-.visually-hidden {
+.oculto-visualmente {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -173,7 +173,7 @@ p {
 
 /* 4. COMPONENTES REUTILIZÁVEIS
    ========================================================================== */
-.page {
+.pagina {
     position: relative;
     width: 100%;
     max-width: calc(var(--measure) + 2 * var(--gutter));
@@ -181,12 +181,12 @@ p {
     padding-inline: var(--gutter);
 }
 
-.page--wide {
+.pagina--larga {
     max-width: 60rem;
 }
 
 /* Citação impressa */
-.quote {
+.citacao {
     position: relative;
     max-width: 32rem;
     margin: 0 auto var(--space-l);
@@ -196,7 +196,7 @@ p {
     border-bottom: 1px solid var(--color-gold-line);
 }
 
-.quote::before {
+.citacao::before {
     content: "“";
     position: absolute;
     top: -0.55em;
@@ -210,7 +210,7 @@ p {
     background: var(--section-bg, var(--color-ivory));
 }
 
-.quote p {
+.citacao p {
     font-family: var(--font-title);
     font-size: var(--text-quote);
     font-style: italic;
@@ -218,7 +218,7 @@ p {
     color: var(--color-dark-brown);
 }
 
-.quote__source {
+.citacao__fonte {
     margin-top: var(--space-s);
     font-family: var(--font-interface);
     font-size: var(--text-small);
@@ -227,7 +227,7 @@ p {
 }
 
 /* Fotografia emoldurada com recorte (crop) controlado */
-.framed-photo {
+.foto-moldurada {
     margin: 0 auto var(--space-l);
     padding: 0.6rem;
     background: var(--color-paper);
@@ -237,7 +237,7 @@ p {
     outline-offset: 6px;
 }
 
-.framed-photo__crop {
+.foto-moldurada__recorte {
     position: relative;
     overflow: hidden;
     aspect-ratio: 4 / 5;
@@ -245,13 +245,13 @@ p {
     background: var(--color-ivory);
 }
 
-.framed-photo__crop img {
+.foto-moldurada__recorte img {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
-.framed-photo figcaption {
+.foto-moldurada figcaption {
     padding-top: 0.6rem;
     font-family: var(--font-title);
     font-style: italic;
@@ -265,7 +265,7 @@ p {
    ========================================================================== */
 
 /* ---- Seção 1: Capa ---- */
-.cover {
+.capa {
     position: relative;
     min-height: 100vh;
     min-height: 100svh;
@@ -281,7 +281,7 @@ p {
         var(--color-ivory);
 }
 
-.cover__frame {
+.capa__moldura {
     position: relative;
     z-index: 1;
     width: 100%;
@@ -293,7 +293,7 @@ p {
     text-align: center;
 }
 
-.cover__frame::before {
+.capa__moldura::before {
     content: "";
     position: absolute;
     inset: 6px;
@@ -302,7 +302,7 @@ p {
 }
 
 /* Recorte da capa: aproxima a rosa e corta o excesso de páginas */
-.cover__photo {
+.capa__foto {
     position: relative;
     overflow: hidden;
     aspect-ratio: 4 / 5;
@@ -311,7 +311,7 @@ p {
     width: 100%;
 }
 
-.cover__photo img {
+.capa__foto img {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -321,24 +321,24 @@ p {
     animation: cover-breathe 9s var(--ease-soft) both;
 }
 
-.cover__text {
+.capa__texto {
     padding: var(--space-m) var(--space-s) 0;
 }
 
-.cover__title {
+.capa__titulo {
     font-size: var(--text-h1);
     font-style: italic;
     letter-spacing: 0.01em;
     color: var(--color-deep-red);
 }
 
-.cover__subtitle {
+.capa__subtitulo {
     font-style: italic;
     color: var(--color-ink-soft);
 }
 
 /* Indicador de rolagem */
-.scroll-hint {
+.dica-rolagem {
     position: absolute;
     z-index: 2;
     left: 50%;
@@ -360,7 +360,7 @@ p {
     transition: opacity 600ms var(--ease);
 }
 
-.scroll-hint__arrow {
+.dica-rolagem__seta {
     width: 12px;
     height: 12px;
     border-right: 1.5px solid var(--color-deep-red);
@@ -369,20 +369,20 @@ p {
     animation: hint-float 2.4s var(--ease) infinite;
 }
 
-.scroll-hint.is-hidden {
+.dica-rolagem.esta-oculto {
     opacity: 0;
     pointer-events: none;
 }
 
 /* ---- Capítulos (comum) ---- */
-.chapter {
+.capitulo {
     --section-bg: var(--color-ivory);
     position: relative;
     padding-block: var(--space-xl);
     overflow: hidden;
 }
 
-.chapter--paper {
+.capitulo--papel {
     --section-bg: var(--color-paper);
     background-color: var(--color-paper);
     background-image: var(--paper-grain);
@@ -391,13 +391,13 @@ p {
 }
 
 /* ---- Seção 3: Fragmentos ---- */
-.chapter--fragments {
+.capitulo--fragmentos {
     background:
         linear-gradient(180deg, var(--color-ivory), var(--color-rose-wash) 50%, var(--color-ivory)),
         var(--paper-grain);
 }
 
-.page--torn {
+.pagina--rasgada {
     max-width: calc(var(--measure) + 2 * var(--gutter) + 2rem);
     padding-block: var(--space-l);
     background: var(--color-paper);
@@ -409,31 +409,31 @@ p {
     );
 }
 
-.page--torn > * {
+.pagina--rasgada > * {
     rotate: 0.6deg;
 }
 
 /* ---- Seção 4: Santa Teresinha ---- */
-.chapter--saint {
+.capitulo--santa {
     background:
         radial-gradient(ellipse at 50% 30%, rgba(184, 154, 104, 0.16), transparent 65%),
         var(--paper-grain),
         var(--color-ivory);
 }
 
-.framed-photo--saint {
+.foto-moldurada--santa {
     max-width: 18rem;
 }
 
 /* Recorte: rosto, mãos e rosas */
-.framed-photo--saint img {
+.foto-moldurada--santa img {
     object-position: 50% 30%;
     transform: scale(1.12);
     transform-origin: 50% 40%;
 }
 
 /* ---- Seção 5: Fé e flores — detalhe do buquê (recorte da pintura) ---- */
-.bouquet {
+.buque {
     position: relative;
     width: min(13rem, 60vw);
     aspect-ratio: 1;
@@ -446,7 +446,7 @@ p {
     box-shadow: var(--shadow-page);
 }
 
-.bouquet img {
+.buque img {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -457,17 +457,17 @@ p {
 }
 
 /* ---- Seção 6: Um carinho ---- */
-.chapter--tender {
+.capitulo--carinho {
     background:
         linear-gradient(180deg, var(--color-ivory), var(--color-sage-wash) 55%, var(--color-ivory)),
         var(--paper-grain);
 }
 
-.chapter--tender .page {
+.capitulo--carinho .pagina {
     z-index: 1;
 }
 
-.tender-line {
+.linha-carinho {
     margin-top: var(--space-l) !important;
     font-family: var(--font-title);
     font-size: var(--text-quote);
@@ -477,7 +477,7 @@ p {
 }
 
 /* ---- Seção 7: Carta ---- */
-.chapter--letter {
+.capitulo--carta {
     padding-inline: var(--gutter);
     padding-top: calc(var(--space-xl) + 2rem);
     background:
@@ -486,7 +486,7 @@ p {
         var(--color-ivory);
 }
 
-.letter {
+.carta {
     position: relative;
     max-width: 40rem;
     margin-inline: auto;
@@ -499,7 +499,7 @@ p {
     box-shadow: var(--shadow-page);
 }
 
-.letter::before {
+.carta::before {
     content: "";
     position: absolute;
     inset: 8px;
@@ -507,7 +507,7 @@ p {
     pointer-events: none;
 }
 
-.letter__seal {
+.carta__selo {
     position: absolute;
     top: 0;
     left: 50%;
@@ -518,7 +518,7 @@ p {
     box-shadow: 0 6px 16px -6px rgba(81, 72, 63, 0.45);
 }
 
-.letter__epigraph {
+.carta__epigrafe {
     font-family: var(--font-title);
     font-size: var(--text-quote);
     font-style: italic;
@@ -527,16 +527,16 @@ p {
     color: var(--color-deep-red);
 }
 
-.letter__body {
+.carta__corpo {
     margin-top: var(--space-m);
     line-height: 1.85;
 }
 
-.letter__body p + p {
+.carta__corpo p + p {
     margin-top: 1.1em;
 }
 
-.letter__body > p:first-of-type::first-letter {
+.carta__corpo > p:first-of-type::first-letter {
     float: left;
     font-family: var(--font-title);
     font-size: 3.4em;
@@ -545,7 +545,7 @@ p {
     color: var(--color-deep-red);
 }
 
-.letter__signature {
+.carta__assinatura {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
@@ -554,7 +554,7 @@ p {
     color: var(--color-ink-soft);
 }
 
-.letter__name {
+.carta__nome {
     font-family: var(--font-title);
     font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.2rem);
     line-height: 1.2;
@@ -562,14 +562,14 @@ p {
 }
 
 /* ---- Seção 8: Revelação ---- */
-.chapter--secret {
+.capitulo--segredo {
     --section-bg: var(--color-paper);
     background-color: var(--color-paper);
     background-image: var(--paper-grain);
     border-top: 1px solid var(--color-gold-line);
 }
 
-.secret__title {
+.segredo__titulo {
     max-width: 30rem;
     margin: 0 auto var(--space-l);
     font-size: var(--text-quote);
@@ -578,18 +578,18 @@ p {
     color: var(--color-deep-red);
 }
 
-.secret__action {
+.segredo__acao {
     position: relative;
     display: flex;
     justify-content: center;
     margin-bottom: var(--space-l);
 }
 
-.no-js .secret__action {
+.no-js .segredo__acao {
     display: none;
 }
 
-.secret__button {
+.segredo__botao {
     position: relative;
     z-index: 1;
     display: flex;
@@ -604,7 +604,7 @@ p {
     transition: opacity 700ms var(--ease), transform 700ms var(--ease);
 }
 
-.secret__bud {
+.segredo__botao-rosa {
     width: 6.5rem;
     outline: 1px solid var(--color-gold-line);
     outline-offset: 6px;
@@ -613,12 +613,12 @@ p {
     transition: transform 500ms var(--ease);
 }
 
-.secret__button:hover .secret__bud,
-.secret__button:focus-visible .secret__bud {
+.segredo__botao:hover .segredo__botao-rosa,
+.segredo__botao:focus-visible .segredo__botao-rosa {
     transform: scale(1.06) rotate(-6deg);
 }
 
-.secret__label {
+.segredo__rotulo {
     padding: 0.55rem 1.3rem;
     font-family: var(--font-interface);
     font-size: var(--text-small);
@@ -630,47 +630,47 @@ p {
     box-shadow: 0 6px 14px -6px rgba(143, 27, 39, 0.6);
 }
 
-.secret__button.is-used {
+.segredo__botao.foi-usado {
     opacity: 0;
     transform: scale(0.85);
     pointer-events: none;
 }
 
-.secret__button[hidden] {
+.segredo__botao[hidden] {
     display: none;
 }
 
-.secret__action.is-collapsed {
+.segredo__acao.esta-recolhido {
     margin-bottom: 0;
 }
 
-.secret__content {
+.segredo__conteudo {
     outline: none;
 }
 
-.secret__text {
+.segredo__texto {
     font-size: calc(var(--text-body) * 1.06);
     text-align: center;
 }
 
 /* Foto do potinho: inteira, sem recorte, ocupando toda a largura da página */
-.framed-photo--jar {
+.foto-moldurada--potinho {
     width: 100%;
     max-width: none;
     margin-top: var(--space-l);
 }
 
-.framed-photo--jar .framed-photo__crop {
+.foto-moldurada--potinho .foto-moldurada__recorte {
     aspect-ratio: 531 / 945;
 }
 
-.framed-photo--jar img {
+.foto-moldurada--potinho img {
     height: auto;
     object-fit: contain;
 }
 
 /* Fechamento */
-.closing {
+.encerramento {
     display: flex;
     justify-content: center;
     padding: var(--space-l) var(--gutter) calc(var(--space-l) + env(safe-area-inset-bottom));
@@ -681,7 +681,7 @@ p {
 /* 6. ELEMENTOS DECORATIVOS — rosas e pétalas fotográficas
    Todas vêm da fotografia real da rosa (rosa-livros.webp), recortada por CSS.
    ========================================================================== */
-.ornament {
+.ornamento {
     display: block;
     margin: var(--space-s) auto;
     font-size: 1rem;
@@ -691,7 +691,7 @@ p {
 }
 
 /* Medalhão: recorte circular da flor da fotografia */
-.rose-medallion {
+.medalhao-rosa {
     display: block;
     width: 4rem;
     aspect-ratio: 1;
@@ -703,13 +703,13 @@ p {
     background-repeat: no-repeat;
 }
 
-.rose-medallion--small {
+.medalhao-rosa--pequeno {
     width: 2.75rem;
     opacity: 0.9;
 }
 
 /* Divisor entre capítulos */
-.rose-divider {
+.divisor-rosa {
     position: relative;
     z-index: 2;
     display: flex;
@@ -722,19 +722,19 @@ p {
     padding-inline: var(--gutter);
 }
 
-.rose-divider::before,
-.rose-divider::after {
+.divisor-rosa::before,
+.divisor-rosa::after {
     content: "";
     flex: 1;
     height: 1px;
     background: linear-gradient(90deg, transparent, var(--color-soft-gold));
 }
 
-.rose-divider::after {
+.divisor-rosa::after {
     background: linear-gradient(90deg, var(--color-soft-gold), transparent);
 }
 
-.rose-divider .rose-medallion {
+.divisor-rosa .medalhao-rosa {
     flex: none;
     outline: 1px solid var(--color-gold-line);
     outline-offset: 4px;
@@ -742,7 +742,7 @@ p {
 }
 
 /* Pétala: forma de pétala preenchida com a textura vermelha real da flor */
-.petal {
+.petala {
     position: absolute;
     width: var(--size, 16px);
     height: calc(var(--size, 16px) * 1.25);
@@ -759,7 +759,7 @@ p {
 }
 
 /* Pétalas caindo ao fundo */
-.petal-layer {
+.camada-petalas {
     position: absolute;
     inset: 0;
     overflow: hidden;
@@ -767,23 +767,23 @@ p {
     z-index: 0;
 }
 
-.petal-layer .petal {
+.camada-petalas .petala {
     top: -8%;
     left: var(--x, 50%);
     opacity: 0;
     animation: petal-fall var(--duration, 14s) linear var(--delay, 0s) infinite;
 }
 
-.petal-layer--soft .petal {
+.camada-petalas--suave .petala {
     --size: 12px;
 }
 
-.petal-layer.is-paused .petal {
+.camada-petalas.esta-pausado .petala {
     animation-play-state: paused;
 }
 
 /* Explosão de pétalas ao revelar o segredo */
-.burst-layer {
+.camada-explosao {
     position: absolute;
     left: 50%;
     top: 3.6rem;
@@ -793,21 +793,21 @@ p {
     z-index: 2;
 }
 
-.burst-layer .petal {
+.camada-explosao .petala {
     left: 0;
     top: 0;
     animation: petal-burst var(--duration, 1800ms) var(--ease-soft) var(--delay, 0ms) forwards;
 }
 
 /* Fragmentos de páginas impressas */
-.fragments {
+.fragmentos {
     position: absolute;
     inset: 0;
     pointer-events: none;
     user-select: none;
 }
 
-.fragment {
+.fragmento {
     position: absolute;
     max-width: 14rem;
     padding: 0.6rem 0.8rem;
@@ -822,19 +822,19 @@ p {
     translate: 0 var(--drift-y, 0px);
 }
 
-.fragment--a {
+.fragmento--a {
     top: 1.5rem;
     left: -1.5rem;
     rotate: -6deg;
 }
 
-.fragment--b {
+.fragmento--b {
     right: -2rem;
     bottom: 1.2rem;
     rotate: 4deg;
 }
 
-.fragment--c {
+.fragmento--c {
     display: none;
     font-family: var(--font-interface);
     font-style: normal;
@@ -843,7 +843,7 @@ p {
 }
 
 /* Cantoneiras da carta */
-.letter__corner {
+.carta__canto {
     position: absolute;
     width: 22px;
     height: 22px;
@@ -852,10 +852,10 @@ p {
     border-width: 0;
 }
 
-.letter__corner--tl { top: 14px;    left: 14px;  border-top-width: 2px;    border-left-width: 2px; }
-.letter__corner--tr { top: 14px;    right: 14px; border-top-width: 2px;    border-right-width: 2px; }
-.letter__corner--bl { bottom: 14px; left: 14px;  border-bottom-width: 2px; border-left-width: 2px; }
-.letter__corner--br { bottom: 14px; right: 14px; border-bottom-width: 2px; border-right-width: 2px; }
+.carta__canto--se { top: 14px;    left: 14px;  border-top-width: 2px;    border-left-width: 2px; }
+.carta__canto--sd { top: 14px;    right: 14px; border-top-width: 2px;    border-right-width: 2px; }
+.carta__canto--ie { bottom: 14px; left: 14px;  border-bottom-width: 2px; border-left-width: 2px; }
+.carta__canto--id { bottom: 14px; right: 14px; border-bottom-width: 2px; border-right-width: 2px; }
 
 
 /* 7. ANIMAÇÕES
@@ -863,7 +863,7 @@ p {
    ========================================================================== */
 
 /* Padrão: sobe e aparece */
-.js .reveal {
+.js .revelar {
     opacity: 0;
     transform: translateY(22px);
     transition:
@@ -874,19 +874,19 @@ p {
     transition-delay: var(--reveal-delay, 0ms);
 }
 
-.js .reveal.is-visible {
+.js .revelar.esta-visivel {
     opacity: 1;
     transform: none;
 }
 
 /* Desfoque → nitidez (título da capa) */
-.js .reveal[data-reveal="blur"] {
+.js .revelar[data-reveal="blur"] {
     filter: blur(8px);
     letter-spacing: 0.08em;
     transition-property: opacity, transform, filter, letter-spacing;
 }
 
-.js .reveal[data-reveal="blur"].is-visible {
+.js .revelar[data-reveal="blur"].esta-visivel {
     filter: none;
     letter-spacing: 0.01em;
 }
@@ -894,60 +894,60 @@ p {
 /* Fotografia sendo descoberta de baixo para cima.
    O recorte fica nos filhos: se ficasse no próprio elemento observado,
    o IntersectionObserver o consideraria invisível e nunca o revelaria. */
-.js .reveal[data-reveal="unveil"] {
+.js .revelar[data-reveal="unveil"] {
     opacity: 1;
     transform: none;
 }
 
-.js .reveal[data-reveal="unveil"] > * {
+.js .revelar[data-reveal="unveil"] > * {
     clip-path: inset(100% 0 0 0);
     transition: clip-path 1600ms var(--ease-soft);
     transition-delay: var(--reveal-delay, 0ms);
 }
 
-.js .reveal[data-reveal="unveil"].is-visible > * {
+.js .revelar[data-reveal="unveil"].esta-visivel > * {
     clip-path: inset(0 0 0 0);
 }
 
 /* Folha que pousa sobre a mesa */
-.js .reveal[data-reveal="page"] {
+.js .revelar[data-reveal="page"] {
     transform: translateY(40px) rotate(3deg);
 }
 
-.js .reveal[data-reveal="page"].is-visible {
+.js .revelar[data-reveal="page"].esta-visivel {
     transform: none;
 }
 
 /* Rosa que desabrocha */
-.js .reveal[data-reveal="bloom"],
-.js .rose-divider.reveal {
+.js .revelar[data-reveal="bloom"],
+.js .divisor-rosa.revelar {
     transform: scale(0.6) rotate(-25deg);
 }
 
-.js .reveal[data-reveal="bloom"].is-visible,
-.js .rose-divider.reveal.is-visible {
+.js .revelar[data-reveal="bloom"].esta-visivel,
+.js .divisor-rosa.revelar.esta-visivel {
     transform: none;
 }
 
 /* Carta que se desdobra */
-.js .reveal[data-reveal="unfold"] {
+.js .revelar[data-reveal="unfold"] {
     transform: perspective(1400px) rotateX(-18deg) translateY(40px);
     transform-origin: 50% 0;
     transition-duration: 1600ms;
 }
 
-.js .reveal[data-reveal="unfold"].is-visible {
+.js .revelar[data-reveal="unfold"].esta-visivel {
     transform: none;
 }
 
 /* Palavras que surgem uma a uma */
-.js .reveal:has([data-words]),
-.js .reveal[data-words] {
+.js .revelar:has([data-words]),
+.js .revelar[data-words] {
     opacity: 1;
     transform: none;
 }
 
-.js [data-words] .word {
+.js [data-words] .palavra {
     display: inline-block;
     opacity: 0;
     transform: translateY(0.45em);
@@ -959,35 +959,35 @@ p {
     transition-delay: calc(var(--i) * 70ms + 200ms);
 }
 
-.js .is-visible [data-words] .word,
-.js [data-words].is-visible .word {
+.js .esta-visivel [data-words] .palavra,
+.js [data-words].esta-visivel .palavra {
     opacity: 1;
     transform: none;
     filter: none;
 }
 
 /* Conteúdo do segredo */
-.js .secret__content[hidden] {
+.js .segredo__conteudo[hidden] {
     display: none;
 }
 
-.js .secret__content > * {
+.js .segredo__conteudo > * {
     opacity: 0;
     transform: translateY(24px);
     transition: opacity 1200ms var(--ease), transform 1200ms var(--ease), clip-path 1800ms var(--ease-soft);
 }
 
-.js .secret__content .framed-photo {
+.js .segredo__conteudo .foto-moldurada {
     clip-path: inset(100% 0 0 0);
     transition-delay: 500ms;
 }
 
-.js .secret__content.is-open > * {
+.js .segredo__conteudo.esta-aberto > * {
     opacity: 1;
     transform: none;
 }
 
-.js .secret__content.is-open .framed-photo {
+.js .segredo__conteudo.esta-aberto .foto-moldurada {
     clip-path: inset(0 0 0 0);
 }
 
@@ -1027,48 +1027,48 @@ p {
 
 /* Celulares pequenos (até 359px) */
 @media (max-width: 359px) {
-    .fragment {
+    .fragmento {
         display: none;
     }
 
-    .cover__frame {
+    .capa__moldura {
         padding: 0.5rem 0.5rem var(--space-s);
     }
 }
 
 /* Tablets (768px+) */
 @media (min-width: 48em) {
-    .fragment {
+    .fragmento {
         font-size: 1rem;
         max-width: 18rem;
     }
 
-    .fragment--a { top: 3rem; left: 2%; }
-    .fragment--b { right: 3%; bottom: 3rem; }
+    .fragmento--a { top: 3rem; left: 2%; }
+    .fragmento--b { right: 3%; bottom: 3rem; }
 
-    .fragment--c {
+    .fragmento--c {
         display: block;
         top: 45%;
         right: 6%;
         rotate: -3deg;
     }
 
-    .framed-photo--saint {
+    .foto-moldurada--santa {
         max-width: 22rem;
     }
 
-    .rose-medallion {
+    .medalhao-rosa {
         width: 4.5rem;
     }
 
-    .petal {
+    .petala {
         --size: 20px;
     }
 }
 
 /* Notebooks e desktops (1024px+) */
 @media (min-width: 64em) {
-    .cover__frame {
+    .capa__moldura {
         display: grid;
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         align-items: center;
@@ -1077,16 +1077,16 @@ p {
         padding: 1rem;
     }
 
-    .cover__photo {
+    .capa__foto {
         aspect-ratio: 3 / 4;
         max-height: 80svh;
     }
 
-    .cover__text {
+    .capa__texto {
         padding: var(--space-l) var(--space-l) var(--space-l) 0;
     }
 
-    .chapter--saint .page--wide {
+    .capitulo--santa .pagina--larga {
         display: grid;
         grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
         grid-template-areas:
@@ -1097,22 +1097,22 @@ p {
         align-items: center;
     }
 
-    .chapter--saint .chapter__number { grid-area: number; }
-    .chapter--saint .chapter__title  { grid-area: title; }
-    .chapter--saint .framed-photo    { grid-area: photo; margin-bottom: 0; }
-    .chapter--saint .prose           { grid-area: text; }
+    .capitulo--santa .capitulo__numero { grid-area: number; }
+    .capitulo--santa .capitulo__titulo  { grid-area: title; }
+    .capitulo--santa .foto-moldurada    { grid-area: photo; margin-bottom: 0; }
+    .capitulo--santa .texto           { grid-area: text; }
 
-    .fragment--a { left: 6%; }
-    .fragment--b { right: 7%; }
+    .fragmento--a { left: 6%; }
+    .fragmento--b { right: 7%; }
 }
 
 /* Celular deitado */
 @media (max-height: 520px) and (orientation: landscape) {
-    .cover__photo {
+    .capa__foto {
         aspect-ratio: 16 / 9;
     }
 
-    .cover__frame {
+    .capa__moldura {
         max-width: 34rem;
     }
 }
@@ -1126,7 +1126,7 @@ p {
     border-radius: var(--radius);
 }
 
-.secret__button:focus-visible {
+.segredo__botao:focus-visible {
     border-radius: 12px;
 }
 
@@ -1144,31 +1144,31 @@ p {
         transition-delay: 0ms !important;
     }
 
-    .js .reveal,
-    .js .reveal[data-reveal],
-    .js .reveal[data-reveal="unveil"] > * {
+    .js .revelar,
+    .js .revelar[data-reveal],
+    .js .revelar[data-reveal="unveil"] > * {
         opacity: 1;
         transform: none;
         filter: none;
         clip-path: none;
     }
 
-    .js [data-words] .word {
+    .js [data-words] .palavra {
         opacity: 1;
         transform: none;
         filter: none;
     }
 
-    .petal-layer,
-    .burst-layer {
+    .camada-petalas,
+    .camada-explosao {
         display: none;
     }
 
-    .cover__photo img {
+    .capa__foto img {
         animation: none;
     }
 
-    .scroll-hint__arrow {
+    .dica-rolagem__seta {
         animation: none;
         transform: rotate(45deg);
     }
