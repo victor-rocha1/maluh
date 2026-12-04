@@ -266,12 +266,32 @@
 
     function initializeSite() {
         initializeImageFallbacks();
+        initializeLetters();
         initializeWordReveal();
         initializeScrollAnimations();
         initializeAmbientPetals();
         initializeSecretReveal();
         initializeScrollIndicator();
         initializeFragmentDrift();
+    }
+
+    function initializeLetters() {
+        const epigrafe = document.getElementById("carta-epigrafe");
+        const corpo = document.getElementById("carta-corpo");
+
+        document.querySelectorAll("[data-letter]").forEach((origem) => {
+            const texto = origem.textContent.trim();
+
+            if (origem.dataset.letter === "epigrafe") {
+                if (epigrafe) epigrafe.textContent = texto;
+                return;
+            }
+
+            if (!corpo) return;
+            const paragrafo = document.createElement("p");
+            paragrafo.textContent = texto;
+            corpo.append(paragrafo);
+        });
     }
 
     if (document.readyState === "loading") {
